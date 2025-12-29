@@ -1,0 +1,929 @@
+<!-- Add this at the VERY TOP of mail.html -->
+<aside id="laravel-sidebar" class="laravel-sidebar laravel-sidebar-collapsed">
+    <!-- Brand Logo -->
+    <a href="http://your-laravel-app.test/home" class="laravel-brand-link">
+        <img src="http://127.0.0.1:8082/logo1.png" alt="YourApp" class="laravel-brand-image">
+        <span class="laravel-brand-text">Turki Avocats</span>
+    </a>
+
+    <!-- Sidebar Toggle Button -->
+    <div class="laravel-sidebar-toggle-btn">
+        <button onclick="toggleSidebar()" title="Toggle Sidebar">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="laravel-sidebar-inner">
+        <!-- Sidebar user with Roundcube session data -->
+        <!-- <div class="laravel-user-panel">
+            <div class="laravel-user-image">
+                <span class="laravel-user-avatar" id="sidebar-user-avatar">U</span>
+            </div>
+            <div class="laravel-user-info">
+                <a href="http://your-laravel-app.test/profile" class="laravel-user-name" id="sidebar-user-name">Loading...</a>
+                <small class="laravel-user-email" id="sidebar-user-email">user@example.com</small>
+            </div>
+        </div> -->
+
+        <!-- Sidebar Menu -->
+        <nav class="laravel-sidebar-nav">
+            <ul class="laravel-nav">
+                <!-- Dashboard -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/home" class="laravel-nav-link" title="Tableau de board">
+                        <i class="laravel-nav-icon fas fa-home"></i>
+                        <p class="laravel-nav-text">Tableau de board</p>
+                    </a>
+                </li>
+                
+                <!-- Intervenants -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/intervenants" class="laravel-nav-link" title="Intervenants">
+                        <i class="laravel-nav-icon fas fa-users"></i>
+                        <p class="laravel-nav-text">Intervenants</p>
+                    </a>
+                </li>
+                
+                <!-- Dossiers -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/dossiers" class="laravel-nav-link" title="Dossiers">
+                        <i class="laravel-nav-icon fas fa-folder"></i>
+                        <p class="laravel-nav-text">Dossiers</p>
+                    </a>
+                </li>
+                
+                <!-- Agenda -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/agendas" class="laravel-nav-link" title="Agenda">
+                        <i class="laravel-nav-icon fas fa-calendar-alt"></i>
+                        <p class="laravel-nav-text">Agenda</p>
+                    </a>
+                </li>
+                
+                <!-- Tâches -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/tasks" class="laravel-nav-link" title="Tâches">
+                        <i class="laravel-nav-icon fas fa-tasks"></i>
+                        <p class="laravel-nav-text">Tâches</p>
+                    </a>
+                </li>
+                
+                <!-- Facturation -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/factures" class="laravel-nav-link" title="Facturation">
+                        <i class="laravel-nav-icon fas fa-file-invoice-dollar"></i>
+                        <p class="laravel-nav-text">Facturation</p>
+                    </a>
+                </li>
+                
+                <!-- Timesheet -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/time-sheets" class="laravel-nav-link" title="Timesheet">
+                        <i class="laravel-nav-icon fas fa-clock"></i>
+                        <p class="laravel-nav-text">Timesheet</p>
+                    </a>
+                </li>
+                
+                <!-- Email (Current - Active) -->
+                <li class="laravel-nav-item">
+                    <a href="http://localhost:8082" class="laravel-nav-link laravel-nav-active" title="Emails">
+                        <i class="laravel-nav-icon fas fa-envelope"></i>
+                        <p class="laravel-nav-text">Emails</p>
+                    </a>
+                </li>
+                
+                <!-- Utilisateurs -->
+                <li class="laravel-nav-item">
+                    <a href="http://your-laravel-app.test/users" class="laravel-nav-link" title="Utilisateurs">
+                        <i class="laravel-nav-icon fas fa-user-cog"></i>
+                        <p class="laravel-nav-text">Utilisateurs</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</aside>
+
+<style>
+/* ============================================
+   LARAVEL SIDEBAR STYLES
+   ============================================ */
+#laravel-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1038;
+    width: 250px;
+    background: #343a40 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar collapsed state */
+#laravel-sidebar.laravel-sidebar-collapsed {
+    width: 70px;
+}
+
+/* Brand Logo */
+.laravel-brand-link {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    color: white !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid #4b545c;
+    height: 60px;
+    background: #343a40 !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.laravel-sidebar-collapsed .laravel-brand-link {
+    justify-content: center;
+    padding: 15px 5px;
+}
+
+.laravel-brand-image {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    margin-right: 10px;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.laravel-sidebar-collapsed .laravel-brand-image {
+    margin-right: 0;
+    width: 40px;
+    height: 40px;
+}
+
+.laravel-brand-text {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: white !important;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.laravel-sidebar-collapsed .laravel-brand-text {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+/* Toggle Button */
+.laravel-sidebar-toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    z-index: 1039;
+}
+
+.laravel-sidebar-toggle-btn button {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.laravel-sidebar-toggle-btn button:hover {
+    background: rgba(255,255,255,0.2);
+    transform: rotate(180deg);
+}
+
+.laravel-sidebar-collapsed .laravel-sidebar-toggle-btn button {
+    transform: rotate(180deg);
+}
+
+.laravel-sidebar-collapsed .laravel-sidebar-toggle-btn button:hover {
+    transform: rotate(0deg);
+}
+
+/* Sidebar Inner */
+.laravel-sidebar-inner {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* User Panel */
+.laravel-user-panel {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #4b545c;
+    transition: all 0.3s ease;
+    min-height: 70px;
+}
+
+.laravel-sidebar-collapsed .laravel-user-panel {
+    padding: 15px 5px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.laravel-user-image {
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.laravel-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.laravel-sidebar-collapsed .laravel-user-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+}
+
+.laravel-user-info {
+    margin-left: 10px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    max-width: calc(100% - 50px);
+}
+
+.laravel-sidebar-collapsed .laravel-user-info {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.laravel-user-name {
+    color: white !important;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.laravel-user-email {
+    color: #adb5bd !important;
+    font-size: 0.75rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.laravel-user-name:hover {
+    color: #007bff !important;
+}
+
+/* Navigation */
+.laravel-sidebar-nav {
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.laravel-nav {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.laravel-nav-item {
+    margin: 2px 0 !important;
+}
+
+.laravel-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 15px !important;
+    color: #c2c7d0 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    border-left: 3px solid transparent !important;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.laravel-sidebar-collapsed .laravel-nav-link {
+    padding: 15px !important;
+    justify-content: center;
+}
+
+.laravel-nav-link:hover {
+    color: white !important;
+    background: rgba(255,255,255,0.05) !important;
+    border-left-color: #495057 !important;
+}
+
+.laravel-nav-active {
+    background: rgba(0, 123, 255, 0.15) !important;
+    color: white !important;
+    border-left: 3px solid #007bff !important;
+}
+
+.laravel-nav-active:hover {
+    background: rgba(0, 123, 255, 0.25) !important;
+}
+
+.laravel-nav-icon {
+    width: 20px;
+    margin-right: 10px !important;
+    text-align: center !important;
+    color: inherit !important;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.laravel-sidebar-collapsed .laravel-nav-icon {
+    margin-right: 0 !important;
+    font-size: 1.3rem;
+}
+
+.laravel-nav-text {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 0.85rem !important;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    opacity: 1;
+    max-width: 100%;
+}
+
+.laravel-sidebar-collapsed .laravel-nav-text {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+/* Tooltip for collapsed state */
+.laravel-nav-link::after {
+    content: attr(title);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #343a40;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1040;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    pointer-events: none;
+    border: 1px solid #4b545c;
+}
+
+.laravel-sidebar-collapsed .laravel-nav-link:hover::after {
+    opacity: 1;
+    visibility: visible;
+    left: calc(100% + 10px);
+}
+
+/* ============================================
+   ROUNDCUBE LAYOUT FIX - SINGLE WRAPPER APPROACH
+   ============================================ */
+
+/* Create a wrapper div around ALL Roundcube content */
+.roundcube-content-wrapper {
+    position: relative;
+    left: 250px;
+    width: calc(100% - 250px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Collapsed state */
+#laravel-sidebar.laravel-sidebar-collapsed ~ .roundcube-content-wrapper {
+    left: 70px;
+    width: calc(100% - 70px) !important;
+}
+
+/* IMPORTANT: Remove ALL margins from inner elements */
+.roundcube-content-wrapper #layout,
+.roundcube-content-wrapper #mainscreen,
+.roundcube-content-wrapper #taskbar,
+.roundcube-content-wrapper #layout-sidebar,
+.roundcube-content-wrapper #layout-list,
+.roundcube-content-wrapper #layout-content,
+.roundcube-content-wrapper #messagelist-header {
+    margin-left: 0 !important;
+    left: 0 !important;
+    position: relative !important;
+}
+
+/* Show Roundcube's folder sidebar */
+.roundcube-content-wrapper #layout-sidebar.listbox {
+    display: block !important;
+    width: 250px !important;
+    float: left;
+    background: #f5f5f5;
+    border-right: 1px solid #ddd;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+/* Adjust main content to account for folder sidebar */
+
+
+/* Clear floats */
+.roundcube-content-wrapper::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Fix taskbar positioning */
+.roundcube-content-wrapper #taskbar {
+    position: fixed !important;
+    left: 250px !important;
+    width: calc(100% - 250px) !important;
+    z-index: 999 !important;
+}
+
+#laravel-sidebar.laravel-sidebar-collapsed ~ .roundcube-content-wrapper #taskbar {
+    left: 70px !important;
+    width: calc(100% - 70px) !important;
+}
+
+/* Hide the old left pane if it exists */
+#rcmLeftPane {
+    display: none !important;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 1024px) {
+    /* Stack layout vertically on tablets */
+    .roundcube-content-wrapper #layout-sidebar.listbox {
+        width: 100% !important;
+        float: none;
+        height: auto;
+        max-height: 300px;
+        margin-bottom: 10px;
+    }
+    
+    .roundcube-content-wrapper #layout-list,
+    .roundcube-content-wrapper #layout-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        float: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #laravel-sidebar {
+        margin-left: -250px;
+        z-index: 1040 !important;
+    }
+    
+    #laravel-sidebar.laravel-mobile-open {
+        margin-left: 0;
+    }
+    
+    .roundcube-content-wrapper {
+        left: 0 !important;
+        width: 100% !important;
+    }
+    
+    .laravel-mobile-open ~ .roundcube-content-wrapper {
+        left: 250px !important;
+        width: calc(100% - 250px) !important;
+    }
+    
+    /* Mobile toggle button */
+    .laravel-mobile-toggle {
+        display: block !important;
+    }
+}
+
+/* Mobile toggle button (hidden on desktop) */
+.laravel-mobile-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1041;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Ensure FontAwesome icons use our colors */
+#laravel-sidebar .fas,
+#laravel-sidebar .far,
+#laravel-sidebar .fab {
+    color: inherit !important;
+}
+</style>
+
+<script>
+// Initialize sidebar when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Wrap Roundcube content
+    wrapRoundcubeContent();
+    
+    // Load Roundcube user data
+    loadRoundcubeUserData();
+    
+    // Initialize sidebar state
+    initSidebarState();
+    
+    // Add mobile toggle button
+    addMobileToggleButton();
+    
+    // Setup Roundcube integration
+    setupRoundcubeIntegration();
+});
+
+// Wrap ALL Roundcube content in a single wrapper
+function wrapRoundcubeContent() {
+    // Find the layout element
+    const layout = document.getElementById('layout');
+    if (!layout) return;
+    
+    // Create wrapper
+    const wrapper = document.createElement('div');
+    wrapper.className = 'roundcube-content-wrapper';
+    
+    // Insert wrapper before layout
+    layout.parentNode.insertBefore(wrapper, layout);
+    
+    // Move layout and ALL its siblings into wrapper
+    let nextSibling;
+    while (layout) {
+        nextSibling = layout.nextElementSibling;
+        wrapper.appendChild(layout);
+        layout = nextSibling ? document.getElementById(nextSibling.id) : null;
+    }
+    
+    console.log('Roundcube content wrapped successfully');
+}
+
+// Load user data from Roundcube session
+function loadRoundcubeUserData() {
+    if (window.rcmail && rcmail.env && rcmail.env.username) {
+        updateUserInfo(rcmail.env.username, rcmail.env.user_email);
+        return;
+    }
+    
+    setTimeout(() => {
+        const usernameElement = document.querySelector('.username');
+        if (usernameElement) {
+            const username = usernameElement.textContent.trim();
+            const email = username.includes('@') ? username : username + '@example.com';
+            updateUserInfo(username, email);
+            return;
+        }
+        
+        updateUserInfo('User', 'user@example.com');
+    }, 1000);
+}
+
+function updateUserInfo(username, email) {
+    const avatar = document.getElementById('sidebar-user-avatar');
+    const nameElement = document.getElementById('sidebar-user-name');
+    const emailElement = document.getElementById('sidebar-user-email');
+    
+    const initials = getInitials(username);
+    
+    if (avatar) avatar.textContent = initials;
+    if (nameElement) nameElement.textContent = username;
+    if (emailElement) emailElement.textContent = email;
+    
+    localStorage.setItem('rc_user_data', JSON.stringify({ username, email, initials }));
+}
+
+function getInitials(name) {
+    return name
+        .split(' ')
+        .map(part => part.charAt(0).toUpperCase())
+        .join('')
+        .substring(0, 2);
+}
+
+// Sidebar state management
+function initSidebarState() {
+    const sidebar = document.getElementById('laravel-sidebar');
+    const savedState = localStorage.getItem('laravel_sidebar_collapsed');
+    
+    const isMobile = window.innerWidth <= 768;
+    
+    if (savedState === 'true' || (isMobile && savedState !== 'false')) {
+        sidebar.classList.add('laravel-sidebar-collapsed');
+    } else {
+        sidebar.classList.remove('laravel-sidebar-collapsed');
+    }
+    
+    setTimeout(adjustLayout, 100);
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('laravel-sidebar');
+    const isCollapsed = sidebar.classList.contains('laravel-sidebar-collapsed');
+    
+    if (isCollapsed) {
+        sidebar.classList.remove('laravel-sidebar-collapsed');
+        localStorage.setItem('laravel_sidebar_collapsed', 'false');
+    } else {
+        sidebar.classList.add('laravel-sidebar-collapsed');
+        localStorage.setItem('laravel_sidebar_collapsed', 'true');
+    }
+    
+    setTimeout(adjustLayout, 300);
+    
+    if (window.rcmail && rcmail.resize) {
+        setTimeout(() => rcmail.resize(), 350);
+    }
+}
+
+function adjustLayout() {
+    const sidebar = document.getElementById('laravel-sidebar');
+    const wrapper = document.querySelector('.roundcube-content-wrapper');
+    const isCollapsed = sidebar.classList.contains('laravel-sidebar-collapsed');
+    
+    if (wrapper) {
+        wrapper.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        wrapper.style.left = isCollapsed ? '70px' : '250px';
+        wrapper.style.width = `calc(100% - ${isCollapsed ? 70 : 250}px)`;
+    }
+    
+    // Fix scrolling
+    const messageList = document.getElementById('messagelist-content');
+    if (messageList) {
+        messageList.style.height = 'calc(100vh - 180px)';
+    }
+}
+
+// Mobile functionality
+function addMobileToggleButton() {
+    if (window.innerWidth <= 768) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'laravel-mobile-toggle';
+        toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        toggleBtn.onclick = toggleMobileMenu;
+        document.body.appendChild(toggleBtn);
+    }
+}
+
+function toggleMobileMenu() {
+    const sidebar = document.getElementById('laravel-sidebar');
+    sidebar.classList.toggle('laravel-mobile-open');
+    adjustLayout();
+}
+
+// Roundcube integration
+function setupRoundcubeIntegration() {
+    if (window.rcmail) {
+        rcmail.addEventListener('init', function() {
+            setTimeout(() => {
+                if (rcmail.env && rcmail.env.username) {
+                    updateUserInfo(rcmail.env.username, rcmail.env.user_email || rcmail.env.username);
+                }
+            }, 500);
+        });
+        
+        rcmail.addEventListener('resize', function() {
+            setTimeout(adjustLayout, 100);
+        });
+        
+        rcmail.addEventListener('listupdate', function() {
+            setTimeout(adjustLayout, 50);
+        });
+    }
+}
+
+// Handle window resize
+window.addEventListener('resize', function() {
+    setTimeout(adjustLayout, 100);
+    
+    const mobileToggle = document.querySelector('.laravel-mobile-toggle');
+    if (window.innerWidth <= 768 && !mobileToggle) {
+        addMobileToggleButton();
+    } else if (window.innerWidth > 768 && mobileToggle) {
+        mobileToggle.remove();
+    }
+});
+
+// Highlight active menu item
+function highlightActiveMenuItem() {
+    const currentUrl = window.location.href;
+    const menuItems = document.querySelectorAll('.laravel-nav-link');
+    
+    menuItems.forEach(item => {
+        item.classList.remove('laravel-nav-active');
+        
+        const itemUrl = item.getAttribute('href');
+        if (currentUrl.includes(itemUrl) || 
+            (itemUrl.includes('localhost:8082') && currentUrl.includes('localhost:8082'))) {
+            item.classList.add('laravel-nav-active');
+        }
+    });
+}
+
+setTimeout(highlightActiveMenuItem, 2000);
+</script>
+
+<!-- Load FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- ROUNDCUBE CONTENT WILL BE WRAPPED BY JAVASCRIPT -->
+<roundcube:include file="includes/layout.html" />
+<roundcube:include file="includes/menu.html" />
+
+
+<h1 class="voice"><roundcube:label name="addressbook" /></h1>
+
+<!-- sources/groups list -->
+<div id="layout-sidebar" class="listbox" role="navigation" aria-labelledby="directorylist-header">
+	<div class="header">
+		<a class="button icon back-list-button" href="#back"><span class="inner"><roundcube:label name="back" /></span></a>
+		<span id="directorylist-header" class="header-title"><roundcube:label name="groups" /></span>
+		<roundcube:button name="groupoptions" type="link" title="arialabelabookgroupoptions" label="actions"
+			class="button icon sidebar-menu" innerClass="inner" data-popup="groupoptions-menu" />
+	</div>
+	<div class="scroller">
+		<roundcube:object name="directorylist" id="directorylist" class="treelist listing iconized" />
+		<h3 class="voice"><roundcube:label name="savedsearches" /></h3>
+		<roundcube:object name="savedsearchlist" id="savedsearchlist" class="treelist listing iconized" />
+	</div>
+</div>
+
+<!-- contacts list -->
+<div id="layout-list" class="listbox selected" aria-labelledby="aria-label-contactslist">
+	<div class="header">
+		<a class="button icon task-menu-button" href="#menu"><span class="inner"><roundcube:label name="menu" /></span></a>
+		<a class="button icon back-sidebar-button folders" href="#sidebar"><span class="inner"><roundcube:label name="groups" /></span></a>
+		<roundcube:object name="addresslisttitle" label="contacts" tag="span" class="header-title" />
+		<div class="toolbar menu" role="toolbar">
+			<a href="#select" class="button select disabled" data-popup="listselect-menu" data-toggle-button="list-toggle-button" title="<roundcube:label name="select" />"><span class="inner"><roundcube:label name="select" /></span></a>
+			<roundcube:container name="listcontrols" id="listcontrols" />
+		</div>
+		<a class="button icon toolbar-menu-button" href="#list-menu"><span class="inner"><roundcube:label name="menu" /></span></a>
+	</div>
+	<roundcube:object name="searchform" id="searchform" wrapper="searchbar menu"
+		label="contactsearchform" buttontitle="findcontacts" options="searchmenu" ariatag="h2" />
+	<div id="searchmenu" class="hidden searchoptions scroller propform formcontainer" aria-labelledby="aria-label-search-menu">
+		<h3 id="aria-label-search-menu" class="voice"><roundcube:label name="searchmod" /></h3>
+		<div class="formcontent">
+			<ul class="proplist">
+				<li><label><input type="checkbox" name="s_mods[]" value="name" /><roundcube:label name="name" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="firstname" /><roundcube:label name="firstname" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="surname" /><roundcube:label name="surname" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="email" /><roundcube:label name="email" /></label></li>
+				<li><label><input type="checkbox" name="s_mods[]" value="*" /><roundcube:label name="allfields" /></label></li>
+			</ul>
+		</div>
+		<div class="formbuttons">
+			<button type="button" class="btn btn-primary icon search" onclick="return rcmail.command('search')"><roundcube:label name="search" /></button>
+		</div>
+	</div>
+	<div class="scroller">
+		<h2 id="aria-label-contactslist" class="voice"><roundcube:label name="contacts" /></h2>
+		<roundcube:object name="addresslist" id="contacts-table" class="listing iconized contactlist"
+			noheader="true" role="listbox" data-list="contact_list"
+			data-label-msg="listempty" data-label-ext="listusebutton" data-create-command="add" />
+	</div>
+	<roundcube:include file="includes/pagenav.html" />
+</div>
+
+<!-- contact details frame -->
+<div id="layout-content" role="main">
+	<h2 id="aria-label-toolbar" class="voice"><roundcube:label name="arialabeltoolbar" /></h2>
+	<div class="header" role="toolbar" aria-labelledby="aria-label-toolbar">
+		<a class="button icon back-list-button" href="#back"><span class="inner"><roundcube:label name="back" /></span></a>
+		<span class="header-title"></span>
+		<!-- toolbar -->
+		<div id="addressbooktoolbar" class="toolbar menu">
+			<roundcube:button command="add" type="link" class="create disabled" classAct="create"
+				label="create" title="newcontact" innerclass="inner" data-fab="true" />
+			<roundcube:button command="print" type="link" data-hidden="small"
+				class="print disabled" classAct="print"
+				label="print" title="printcontact" innerclass="inner" />
+			<roundcube:button command="delete" type="link" class="delete disabled" classAct="delete"
+				label="delete" title="deletecontact" innerClass="inner" />
+			<span class="spacer"></span>
+			<roundcube:button command="advanced-search" type="link" class="search disabled" classAct="search"
+				label="search" title="advsearch" innerclass="inner" />
+			<roundcube:container name="toolbar" id="addressbooktoolbar" />
+			<roundcube:button command="import" type="link" class="import disabled" classAct="import"
+				label="import" title="importcontacts" innerclass="inner" />
+			<span class="dropbutton">
+				<roundcube:button command="export" type="link" class="export disabled" classAct="export"
+					label="export" title="exportvcards" innerclass="inner" />
+				<a href="#export" class="dropdown" data-popup="export-menu">
+					<span class="inner"><roundcube:label name="arialabelcontactexportoptions" /></span>
+				</a>
+			</span>
+			<roundcube:button name="contactmenulink" id="contactmenulink" type="link"
+				class="more" label="more" title="moreactions"
+				data-popup="contact-menu" innerclass="inner" />
+		</div>
+	</div>
+	<h2 id="aria-label-contact-frame" class="voice"><roundcube:label name="contactproperties" /></h2>
+	<div class="iframe-wrapper">
+		<roundcube:object name="contentframe" id="contact-frame" src="env:blankpage" title="contactproperties"
+			aria-labelledby="aria-label-contact-frame" />
+	</div>
+</div>
+
+<!-- popup menus -->
+<div id="export-menu" class="popupmenu">
+	<h3 id="aria-label-export-menu" class="voice"><roundcube:label name="arialabelcontactexportoptions" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-export-menu">
+		<roundcube:button type="link-menuitem" command="export" label="exportall" prop="sub" class="export all disabled" classAct="export all active" />
+		<roundcube:button type="link-menuitem" command="export-selected" label="exportsel" prop="sub" class="export select disabled" classAct="export select active" />
+	</ul>
+</div>
+
+<div id="groupoptions-menu" class="popupmenu">
+	<h3 id="aria-label-groupoptions-menu" class="voice"><roundcube:label name="arialabelabookgroupoptions" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-groupoptions-menu">
+		<roundcube:button type="link-menuitem" command="group-create" title="newgroup" label="addgroup" class="create disabled" classAct="create active" />
+		<roundcube:button type="link-menuitem" command="group-rename" label="grouprename" class="group rename disabled" classAct="group rename active" />
+		<roundcube:button type="link-menuitem" command="group-delete" label="groupdelete" class="group delete disabled" classAct="group delete active" />
+		<roundcube:button type="link-menuitem" command="search-create" label="searchsave" class="search disabled" classAct="search active" />
+		<roundcube:button type="link-menuitem" command="search-delete" label="searchdelete" class="search delete disabled" classAct="search delete active" />
+		<roundcube:container name="groupoptions" id="groupoptionsmenu" />
+	</ul>
+</div>
+
+<div id="listselect-menu" class="popupmenu">
+	<h3 id="aria-label-listselect-menu" class="voice"><roundcube:label name="arialabellistselectmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-listselect-menu">
+		<roundcube:button type="link-menuitem" label="selection" class="selection" classAct="selection active"
+			name="list-toggle-button" id="list-toggle-button" onclick="UI.toggle_list_selection(this, 'contacts-table')" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="page" label="currpage" class="select page disabled" classAct="select page active" />
+		<roundcube:button command="select-all" type="link-menuitem" prop="invert" label="invert" class="select invert disabled" classAct="select invert active" />
+		<roundcube:button command="select-none" type="link-menuitem" label="none" class="select none disabled" classAct="select none active" />
+	</ul>
+</div>
+
+<div id="dragcontact-menu" class="popupmenu">
+	<h3 id="aria-label-dragcontact-menu" class="voice"><roundcube:label name="arialabeldropactionmenu" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-dragcontact-menu">
+		<roundcube:button type="link-menuitem" command="move" onclick="return rcmail.drag_menu_action('move')" label="move" class="disabled" classAct="active" />
+		<roundcube:button type="link-menuitem" command="copy" onclick="return rcmail.drag_menu_action('copy')" label="copy" class="disabled" classAct="active" />
+	</ul>
+</div>
+
+<div id="contact-menu" class="popupmenu">
+	<h3 id="aria-label-contact-menu" class="voice"><roundcube:label name="arialabelmorecontactactions" /></h3>
+	<ul class="menu listing" role="menu" aria-labelledby="aria-label-contact-menu">
+		<roundcube:if condition="env:qrcode" />
+		<roundcube:button type="link-menuitem" command="qrcode" label="qrcode" class="qrcode disabled" classAct="qrcode active" />
+		<roundcube:endif />
+		<roundcube:button type="link-menuitem" command="group-assign-selected" label="groupassign" class="assigngroup disabled" classAct="assigngroup active" innerclass="folder-selector-link"  aria-haspopup="true" />
+		<roundcube:button type="link-menuitem" command="group-remove-selected" label="groupremove" class="removegroup disabled" classAct="removegroup active" />
+		<roundcube:if condition="env:contact_move_enabled" />
+		<roundcube:button type="link-menuitem" command="move" label="moveto" class="move disabled" classAct="move active" innerclass="folder-selector-link" aria-haspopup="true" />
+		<roundcube:endif />
+		<roundcube:if condition="env:contact_copy_enabled" />
+		<roundcube:button type="link-menuitem" command="copy" label="copyto" class="copy disabled" classAct="copy active" innerclass="folder-selector-link" aria-haspopup="true" />
+		<roundcube:endif />
+		<roundcube:container name="contactmenu" id="contact-menu" />
+	</ul>
+</div>
+
+<roundcube:include file="includes/footer.html" />
